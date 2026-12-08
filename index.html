@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>นับคลังหม้อแปลง 2569</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1>นับคลังหม้อแปลง 2569</h1>
+      <span id="activeWarehouseBadge" class="badge badge-primary">คลังหลัก: 2001 ปฏิบัติฯกฟภ.นธ.</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="refreshBtn" class="icon-btn" title="รีเฟรชข้อมูล">🔄</button>
+      <button id="settingsBtn" class="icon-btn" title="ตั้งค่า">⚙️</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Banner when Apps Script URL is not set -->
+    <div id="setupBanner" class="banner banner-warn hidden">
+      <div>
+        <strong>โหมดอ่านอย่างเดียว (ยังไม่ได้ใส่ Apps Script URL)</strong>
+        <p>ค้นหาและดูข้อมูลได้ แต่จะยังบันทึกกลับไปที่ Google Sheet ไม่ได้</p>
+      </div>
+      <button id="openSetupBtn" class="btn btn-sm btn-warn">ตั้งค่า URL</button>
+    </div>
+
+    <!-- Summary Stats -->
+    <section class="stats-grid" aria-label="สรุปยอด">
+      <div class="stat-card">
+        <div class="stat-label" id="statTargetLabel">คลัง 2001</div>
+        <div class="stat-value" id="statTargetCount">- / -</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">คลังอื่นที่พบ</div>
+        <div class="stat-value text-amber" id="statOtherCount">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">ไม่พบในระบบ</div>
+        <div class="stat-value text-red" id="statNotFoundCount">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">สติ๊กเกอร์ล่าสุด</div>
+        <div class="stat-value text-blue" id="statMaxSticker">#0</div>
+      </div>
+    </section>
+
+    <!-- Search & Autocomplete -->
+    <section class="search-section">
+      <label for="searchInput" class="search-label">ค้นหา หมายเลข PEA หรือ SN.</label>
+      <div class="search-box">
+        <input
+          id="searchInput"
+          type="text"
+          autocomplete="off"
+          autocapitalize="characters"
+          placeholder="พิมพ์เลข PEA (เช่น 28-011014) หรือ SN..."
+        />
+        <button id="clearSearchBtn" class="clear-btn hidden" type="button" aria-label="ล้างคำค้น">✕</button>
+      </div>
+      <div id="autocompleteList" class="autocomplete-list hidden"></div>
+    </section>
+
+    <!-- Active Action Card (Found or Add New) -->
+    <section id="actionCard" class="card hidden"></section>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- List & Filter Tabs -->
+    <section class="list-section">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="uncounted">ยังไม่นับ (<span id="tabUncountedCount">0</span>)</button>
+        <button class="tab" data-tab="counted">นับแล้ว (<span id="tabCountedCount">0</span>)</button>
+        <button class="tab" data-tab="other">คลังอื่น (<span id="tabOtherCount">0</span>)</button>
+        <button class="tab" data-tab="notfound">ไม่พบในระบบ (<span id="tabNotFoundCount">0</span>)</button>
+      </div>
+      <div id="listContainer" class="item-list">
+        <div class="empty-state">กำลังโหลดข้อมูลจาก Google Sheet...</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>⚙️ ตั้งค่าระบบ</h2>
+        <button id="closeModalBtn" class="icon-btn" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="apiUrlInput">Google Apps Script Web App URL (สำหรับอ่าน/เขียน Real-time)</label>
+          <input id="apiUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+          <small class="hint">
+            วิธีสร้าง: เปิด Google Sheet &rarr; Extensions &rarr; Apps Script &rarr; วางโค้ดจาก <code>Code.gs</code> &rarr; Deploy &rarr; Web app (Anyone)
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="targetWarehouseSelect">คลังหลักที่กำลังเดินนับ</label>
+          <select id="targetWarehouseSelect">
+            <option value="2001">2001 - ปฏิบัติฯกฟภ.นธ.</option>
+          </select>
+        </div>
+
+        <div class="modal-actions">
+          <button id="saveSettingsBtn" class="btn btn-primary" type="button">บันทึกการตั้งค่า</button>
+          <button id="copyCodeGsBtn" class="btn btn-secondary" type="button">คัดลอกลิงก์ไฟล์ Code.gs</button>
+        </div>
+        <div id="settingsStatus" class="settings-status"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
