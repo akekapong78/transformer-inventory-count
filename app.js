@@ -1,6 +1,6 @@
 // Configuration & State
 const SPREADSHEET_ID = '1cDl3gpRPejMaRoNaY9AFDyS5zG9w6SUvx9ODbMHq4qc';
-const DEFAULT_API_URL = ''; // Paste deployed Apps Script Web App URL here if desired
+const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbwthmA1zzVaNYoGB-wVinvDllOf2Z4adCITNSRat5fJ-I4gsAhmu6-pFVRFwgc49Gqv/exec';
 const STORAGE_API_URL = 'tr_count_api_url';
 const STORAGE_TARGET_WH = 'tr_count_target_wh';
 
